@@ -46,7 +46,7 @@ window.SITE_CONFIG = {
 
   // Section 1: age reveal (birthday.html)
   reveal: {
-    birthISO: '2003-08-04T18:30:00Z', // birth moment (UTC); age/clock are derived from this
+    birthISO: '2005-08-04T18:30:00Z', // birth moment (UTC); age/clock are derived from this
     utcOffsetMinutes: 330,            // timezone used for the live readout (330 = IST)
     ageOffset: 1,                     // number shown before the "burn" = age - ageOffset
     introLabel: 'counting the years',
