@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+const p=await c.newPage();
+p.on('pageerror',e=>console.log('PAGEERR',e.message));
+await p.addInitScript(()=>{const o=Date.now.bind(Date),off=new Date('2026-08-01T12:00:00Z').getTime()-o();Date.now=()=>o()+off;});
+await p.goto('http://localhost:4173/',{waitUntil:'networkidle'});await p.waitForTimeout(2500);
+await p.screenshot({path:'shots/gate.png'});
+console.log('main in DOM before preview:',await p.evaluate(()=>!!document.getElementById('main-scroll-container')));
+await p.click('.preview-btn');await p.waitForTimeout(3500);
+console.log('main in DOM after preview:',await p.evaluate(()=>!!document.getElementById('main-scroll-container')));
+await b.close();
